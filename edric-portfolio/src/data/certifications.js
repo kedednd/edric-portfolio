@@ -1,0 +1,38 @@
+export const CERTIFICATIONS = [
+  {
+    id: 'react-js',
+    title: 'React JS',
+    issuer: 'To be updated upon completion',
+    date: 'Pending / Placeholder',
+    status: 'Placeholder',
+    credentialUrl: null,
+    icon: 'Code',
+  },
+  {
+    id: 'supabase',
+    title: 'Supabase',
+    issuer: 'To be updated upon completion',
+    date: 'Pending / Placeholder',
+    status: 'Placeholder',
+    credentialUrl: null,
+    icon: 'Database',
+  },
+  {
+    id: 'computer-programming',
+    title: 'Computer Programming',
+    issuer: 'Academic / Training Placeholder',
+    date: 'Pending / Placeholder',
+    status: 'Placeholder',
+    credentialUrl: null,
+    icon: 'TerminalWindow',
+  },
+  {
+    id: 'it-training',
+    title: 'IT-Related Training',
+    issuer: 'To be updated upon verification',
+    date: 'Pending / Placeholder',
+    status: 'Placeholder',
+    credentialUrl: null,
+    icon: 'Certificate',
+  },
+];

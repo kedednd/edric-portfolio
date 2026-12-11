@@ -1,0 +1,456 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f4f1ea;
+    --bg-surface: #faf9f6;
+    --bg-surface-alt: #efece4;
+    --border-subtle: #e2ddd3;
+    --text-primary: #1c1c1c;
+    --text-secondary: #5e5b55;
+    --btn-primary-bg: #222222;
+    --btn-primary-text: #faf9f6;
+  }
+  a,
+  button,
+  [role='button'],
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+    transition-duration: 250ms;
+    transition-timing-function: ease-in-out;
+  }
+
+  a svg,
+  button svg {
+    transition-property: color, transform, opacity;
+    transition-duration: 250ms;
+    transition-timing-function: ease-in-out;
+  }
+
+  .dark {
+    --bg-canvas: #2b2b29;
+    --bg-surface: #343431;
+    --bg-surface-alt: #3e3e3a;
+    --border-subtle: #42423e;
+    --text-primary: #f4f1ea;
+    --text-secondary: #c8c4bc;
+    --btn-primary-bg: #f4f1ea;
+    --btn-primary-text: #222220;
+  }
+
+  /* Subtle light-dark-gray section divider lines in dark mode */
+  .dark main > section {
+    border-color: #3a3a37 !important;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)];
+  }
+
+  .wireframe-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    @apply rounded-2xl shadow-card transition-all duration-300 ease-in-out;
+  }
+
+  .wireframe-card-hover {
+    @apply wireframe-card hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+
+  .btn-primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-all duration-200 ease-in-out hover:-translate-y-[1px] hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 ease-in-out hover:-translate-y-[1px] hover:bg-[var(--bg-surface-alt)] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+}
+/* ==================== ORBI PET ROBOT: SILKY SMOOTH REALISTIC FLIGHT ==================== */
+@keyframes petOrbit {
+  /* 0% - 25% (3.0s): Nakadapo at nagpapahinga sa outline ng buhok */
+  0% {
+    transform: translate3d(var(--rest-x, 2px), var(--rest-y, -234px), 0) scale(0.86) rotate(4deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  25% {
+    transform: translate3d(var(--rest-x, 2px), var(--rest-y, -234px), 0) scale(0.86) rotate(4deg);
+    z-index: 30;
+    animation-timing-function: cubic-bezier(0.35, 0, 0.6, 1);
+  }
+
+  /* 25% - 44%: Smooth continuous arc pababa sa likod papuntang screen-left shoulder */
+  29% {
+    transform: translate3d(34px, calc(var(--rest-y, -234px) - 24px), 0) scale(0.88) rotate(8deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  32% {
+    transform: translate3d(92px, -135px, 0) scale(0.85) rotate(11deg);
+    z-index: 10;
+    animation-timing-function: linear;
+  }
+  37% {
+    transform: translate3d(18px, -48px, 0) scale(0.74) rotate(3deg);
+    z-index: 10;
+    animation-timing-function: linear;
+  }
+  41% {
+    transform: translate3d(calc(var(--wave-x, -118px) - 10px), -34px, 0) scale(0.92) rotate(-8deg);
+    z-index: 10;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 44% - 62%: Hihinto nang smooth sa left shoulder, KAKAWAY 1x + Speech Bubble */
+  44% {
+    transform: translate3d(var(--wave-x, -118px), -24px, 0) scale(1.02) rotate(0deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translate3d(var(--wave-x, -118px), -24px, 0) scale(1.02) rotate(0deg);
+    z-index: 30;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6);
+  }
+
+  /* 62% - 96%: Continuous smooth swoop sa harap at aangat pabalik sa ulo */
+  68% {
+    transform: translate3d(-64px, 4px, 0) scale(1.08) rotate(8deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  74% {
+    transform: translate3d(12px, 16px, 0) scale(1.1) rotate(10deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  80% {
+    transform: translate3d(var(--arc-x, 114px), -24px, 0) scale(0.98) rotate(8deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  86% {
+    transform: translate3d(96px, -142px, 0) scale(0.92) rotate(-4deg);
+    z-index: 30;
+    animation-timing-function: linear;
+  }
+  91% {
+    transform: translate3d(calc(var(--rest-x, 2px) + 22px), calc(var(--rest-y, -234px) - 34px), 0) scale(0.88) rotate(-5deg);
+    z-index: 30;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 96% - 100%: Feather-light landing sa buhok at pahinga */
+  96%,
+  100% {
+    transform: translate3d(var(--rest-x, 2px), var(--rest-y, -234px), 0) scale(0.86) rotate(4deg);
+    z-index: 30;
+  }
+}
+
+/* Gentle weightless hover habang lumilipad; flat habang nakadapo sa ulo */
+@keyframes petHoverSync {
+  0%,
+  25%,
+  96%,
+  100% {
+    transform: translateY(0px);
+  }
+  34%,
+  46%,
+  56%,
+  68%,
+  80%,
+  90% {
+    transform: translateY(-5px);
+  }
+  40%,
+  51%,
+  62%,
+  74%,
+  85% {
+    transform: translateY(2px);
+  }
+}
+
+/* Nakababa ang kamay (-66deg) sa pahinga at lipad; kakaway 1x sa 45% - 60% */
+@keyframes petWaveOnce {
+  0%,
+  44%,
+  62%,
+  100% {
+    transform: rotate(-66deg);
+  }
+  47% {
+    transform: rotate(6deg);
+  }
+  51% {
+    transform: rotate(-14deg);
+  }
+  55% {
+    transform: rotate(12deg);
+  }
+  59% {
+    transform: rotate(-10deg);
+  }
+}
+
+/* Speech bubble popup habang kumakaway (44% - 62%, buong pause duration) */
+@keyframes orbiSpeechSync {
+  0%,
+  42%,
+  63%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  45%,
+  60% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+/* Engine thruster: patay habang nakadapo (0-24% & 96-100%) */
+@keyframes thrusterSync {
+  0%,
+  24%,
+  96%,
+  100% {
+    transform: scaleY(0) scaleX(0.4);
+    opacity: 0;
+  }
+  26% {
+    transform: scaleY(1.3) scaleX(1.1);
+    opacity: 1;
+  }
+  32%,
+  40%,
+  48%,
+  56%,
+  64%,
+  72%,
+  80%,
+  88% {
+    transform: scaleY(0.9) scaleX(0.95);
+    opacity: 0.85;
+  }
+  36%,
+  44%,
+  52%,
+  60%,
+  68%,
+  76%,
+  84%,
+  92% {
+    transform: scaleY(1.2) scaleX(1.05);
+    opacity: 1;
+  }
+  94% {
+    transform: scaleY(0.4) scaleX(0.65);
+    opacity: 0.3;
+  }
+}
+
+.pet-orbit-wrapper {
+  --rest-x: 2px;
+  --rest-y: -185px;
+  --wave-x: -82px;
+  --arc-x: 82px;
+  z-index: 30;
+  transform: translate3d(var(--rest-x), var(--rest-y), 0) scale(0.84);
+  animation: petOrbit 12s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .pet-orbit-wrapper {
+    --rest-y: -224px;
+    --wave-x: -104px;
+    --arc-x: 104px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pet-orbit-wrapper {
+    --rest-y: -241px;
+    --wave-x: -112px;
+    --arc-x: 112px;
+  }
+}
+
+.pet-hover-body {
+  animation: petHoverSync 12s ease-in-out infinite;
+}
+
+.pet-body-clip {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 61%,
+    36% 61%,
+    36% 44%,
+    24% 33%,
+    0% 33%
+  );
+}
+
+.pet-arm-wave {
+  clip-path: polygon(0% 33%, 24% 33%, 36% 44%, 36% 61%, 0% 61%);
+  transform-origin: 32% 51%;
+  transform: rotate(-66deg);
+  animation: petWaveOnce 12s ease-in-out infinite;
+}
+
+.orbi-speech-bubble {
+  opacity: 0;
+  animation: orbiSpeechSync 12s ease-in-out infinite;
+}
+
+.pet-thruster-flame {
+  transform-origin: top center;
+  animation: thrusterSync 12s linear infinite;
+}
+
+/* ==================== TECH SOLAR SYSTEM ORBITS, BREATHING & STARS ==================== */
+@keyframes orbitClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterClockwise {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes techBreathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.solar-ring-inner {
+  animation: orbitClockwise 28s linear infinite;
+}
+
+.solar-counter-inner {
+  animation: orbitCounterClockwise 28s linear infinite;
+}
+
+.solar-ring-outer {
+  animation: orbitClockwise 44s linear infinite;
+}
+
+.solar-counter-outer {
+  animation: orbitCounterClockwise 44s linear infinite;
+}
+
+.tech-icon-breathe {
+  animation: techBreathe 3.2s ease-in-out infinite;
+}
+
+.solar-star {
+  animation: starTwinkle 3.6s ease-in-out infinite;
+}
+
+/* ==================== ORBI INTERACTIVE STATES (100% SYNCED) ==================== */
+@keyframes orbiHappyFlip {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    transform: rotate(190deg) scale(1.14) translateY(-6px);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes orbiClickRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Sabay-sabay i-pause lahat para NEVER mag-desync ang orbit, engine, at wave */
+.pet-orbit-wrapper:hover,
+.pet-orbit-wrapper:hover .pet-hover-body,
+.pet-orbit-wrapper:hover .pet-arm-wave,
+.pet-orbit-wrapper:hover .orbi-speech-bubble,
+.pet-orbit-wrapper:hover .pet-thruster-flame {
+  animation-play-state: paused;
+}
+
+.orbi-happy-flip {
+  transform-origin: center 45%;
+  animation: orbiHappyFlip 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbi-click-ring {
+  animation: orbiClickRing 0.6s ease-out forwards;
+}
+
+.orbi-speech-active {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: translateY(0px) scale(1) !important;
+}
